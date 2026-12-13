@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0a2324"/><g fill="#ffca6d"><path id="wing" d="M15 16Q11 5 2 6q0 11 7 11-7 4-2 10 6 1 8-9M7 9l4 5-5-2zM9 23l2-3-4 1z" fill-rule="evenodd"/><use href="#wing" transform="translate(32 0) scale(-1 1)"/><path d="M16 7q-1 5-4 5 3 1 4 5 1-4 4-5-3 0-4-5"/></g></svg>

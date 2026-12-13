@@ -1,68 +1,169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c211f" />
     <title>Ephemera</title>
-    
-    <link rel="icon" type="image/png" href="preview.png" />
-    
-    <meta property="og:type" content="website" />
+    <meta
+      name="description"
+      content="A garden in nine flights. Weave a butterfly's path through sunlit ruins, from the first blossom to the last star."
+    />
     <meta property="og:title" content="Ephemera" />
-    <meta property="og:image" content="https://ephemera-baghdad.up.railway.app/preview.png" />
-    
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Ephemera" />
-    <meta property="twitter:image" content="https://ephemera-baghdad.up.railway.app/preview.png" />
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            background-color: #1a1a1a;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            width: 100vw;
-        }
-        #canvas-container {
-            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
-        }
-    </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
-</head>
-<body>
-    <div id="canvas-container"></div>
-    <!-- Core systems - must load first -->
-    <script src="core/config.js"></script>
-    <script src="core/trigCache.js"></script>
-    <script src="core/entity.js"></script>
-    <script src="core/gridManager.js"></script>
-    <script src="core/isometricPhysics.js"></script>
-    <script src="core/renderManager.js"></script>
-    
-    <!-- Game entities -->
-    <script src="entities/butterfly.js"></script>
-    <script src="entities/flower.js"></script>
-    
-    <!-- System managers -->
-    <script src="systems/eventBus.js"></script>
-    <script src="systems/populationManager.js"></script>
-    <script src="systems/interactionSystem.js"></script>
-    <script src="systems/particleSystem.js"></script>
-    <script src="systems/colorPool.js"></script>
-    <script src="systems/specialEffects.js"></script>
-    
-    <!-- UI -->
-    <script src="ui/debugUI.js"></script>
-    <script src="ui/butterflyCollection.js"></script>
-    <script src="ui/gameUI.js"></script>
-    
-    <!-- Game core orchestrator - must load before sketch.js -->
-    <script src="core/gameCore.js"></script>
-    
-    <!-- Main p5.js wrapper -->
-    <script src="sketch.js"></script>
-</body>
+    <meta
+      property="og:description"
+      content="A garden in nine flights. A game about what wings leave behind."
+    />
+    <meta property="og:image" content="https://ephemera-production.up.railway.app/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="book" viewBox="0 0 24 24">
+        <path
+          d="M12 6C9 4 6 4 2 4v14q6 0 10 2 4-2 10-2V4q-6 0-10 2v14M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"
+        />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14" />
+      </symbol>
+      <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6" /></symbol>
+      <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+      <symbol id="undo" viewBox="0 0 24 24">
+        <path d="M4 10h10a6 6 0 1 1 0 12h-3M4 10l6-6m-6 6 6 6" transform="translate(0 -1)" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 0Q13 11 23 12 13 13 12 24 11 13 1 12 11 11 12 0" stroke="none" />
+      </symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" /></symbol>
+      <symbol id="flourish" viewBox="0 0 130 20">
+        <path
+          stroke-width="1"
+          d="M0 10h103c20 0 14-11 8-6-7 6 0 13 7 8l5-4 5 2-5 2-5-4c-7-5-14 2-7 8 6 5 12-6-8-6"
+        />
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M103 10Q81 8 76 3Q95 2 103 10M92 10Q65 13 59 17Q79 18 92 10"
+        />
+      </symbol>
+      <symbol id="corner" viewBox="0 0 118 118">
+        <g stroke-width="1.2">
+          <path
+            d="M4 113V38Q6 6 38 4h75M12 72q1-38 40-50M72 12Q34 13 22 52M4 85q9-19 24-25c21-8 8-20 2-12s11 11 18-4Q56 19 85 4"
+          />
+          <path d="M8 8q17 2 16 16Q10 25 8 8M8 8l22 22" />
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M4 114 1 103l3-6 3 6zM114 4l-11-3-6 3 6 3zM6 67q-6-15 14-29Q18 53 6 67M67 6Q52 0 38 20 53 18 67 6M38 38q1-10 12-12-1 9-12 12M13 80q0-11 14-13-6 11-14 13M80 13q-11 0-13 14 11-6 13-14"
+          />
+        </g>
+      </symbol>
+    </svg>
+    <main id="app" data-scene="loading">
+      <canvas
+        id="stage"
+        tabindex="-1"
+        aria-label="The butterfly garden. Tap to fly, drag anywhere to aim, or use arrow keys and Space."
+      ></canvas>
+      <div class="frame" aria-hidden="true">
+        <svg><use href="#corner" /></svg><svg><use href="#corner" /></svg><svg><use href="#corner" /></svg
+        ><svg><use href="#corner" /></svg>
+      </div>
+      <div id="loading" class="center">Opening the garden…</div>
+      <section id="title" class="center" hidden>
+        <h1>Ephemera</h1>
+        <div class="eyebrow ribbon">
+          <svg><use href="#flourish" /></svg>A garden in nine flights<svg><use href="#flourish" /></svg>
+        </div>
+        <button id="begin" class="primary">Begin</button>
+      </section>
+      <nav aria-label="Garden" hidden>
+        <button class="icon" id="journal" aria-label="Book of wings" title="Book of wings (J)">
+          <svg><use href="#book" /></svg>
+        </button>
+        <button class="icon" id="audio" aria-label="Mute sound" title="Sound (M)">
+          <svg><use href="#sound" /></svg>
+        </button>
+        <button class="icon" id="pause" aria-label="Pause" title="Pause (Esc)">
+          <svg><use href="#stop" /></svg>
+        </button>
+      </nav>
+      <section id="hud" hidden>
+        <div id="flight-name" class="center">
+          <div class="eyebrow" id="act"></div>
+          <div id="species"></div>
+          <div id="progress"></div>
+        </div>
+        <div id="guidance" class="center">
+          <div id="hint"></div>
+          <div id="subhint"></div>
+        </div>
+        <div id="score" aria-label="Starlight">
+          <svg><use href="#star" /></svg><span></span>
+        </div>
+        <button class="icon" id="rewind" aria-label="Undo flight" title="Undo (U)">
+          <svg><use href="#undo" /></svg>
+        </button>
+      </section>
+      <section id="coda" class="center" hidden>
+        <div class="eyebrow" id="coda-label"></div>
+        <h2 id="outcome"></h2>
+        <p id="reflection"></p>
+        <div class="actions">
+          <button id="release" class="primary">Let go</button
+          ><button id="save" class="link">Save wing</button>
+        </div>
+      </section>
+      <div class="sr" aria-live="polite" id="announce"></div>
+      <noscript>Ephemera needs JavaScript to draw the garden.</noscript>
+    </main>
+    <dialog id="panel" aria-labelledby="heading">
+      <button id="dismiss" class="icon" aria-label="Close">
+        <svg><use href="#close" /></svg>
+      </button>
+      <div class="eyebrow" id="kicker"></div>
+      <h2 id="heading"></h2>
+      <div id="help" hidden>
+        <p>
+          <b>Tap anywhere</b> to fly to the glowing bud. Drag in a direction and release to choose
+          another. For close targets, <b>hold still</b> anywhere below the flowers to cycle through them.
+          Release on the one you want.
+        </p>
+        <p>
+          Visit every flower once. <b>Cross your threads</b> to make stars. After sunset, fly through
+          fireflies for extra light. Meet the star goal to gild a wing in your book.
+        </p>
+        <p class="keys">Arrows to aim · Space to fly · U to undo · J for your book</p>
+        <label><input type="checkbox" id="still" /> Reduced motion</label>
+        <button id="resume" class="primary">Resume</button>
+        <div class="actions">
+          <button id="retry" class="link">Retry flight</button
+          ><button id="home" class="link">Title screen</button>
+        </div>
+      </div>
+      <div id="pages" hidden>
+        <div id="specimen">
+          <button id="prev" class="icon" aria-label="Previous wing">
+            <svg><use href="#next" /></svg></button
+          ><canvas id="plate" width="660" height="436" aria-label="Wing illustration"></canvas
+          ><button id="next-page" class="icon" aria-label="Next wing">
+            <svg><use href="#next" /></svg>
+          </button>
+        </div>
+        <p id="verse"></p>
+        <div id="folio" class="eyebrow"></div>
+        <div id="tabs"></div>
+        <div class="actions">
+          <button id="practice" class="link">Fly again</button
+          ><button id="print" class="link">Save wing</button>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

@@ -1,0 +1,6 @@
+*
+!package*.json
+!Caddyfile
+!src
+!public
+!index.html

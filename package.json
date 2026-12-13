@@ -1,26 +1,25 @@
 {
-  "name": "ephemera-baghdad",
-  "version": "1.0.0",
-  "description": "An interactive digital art piece exploring fragility through pixel butterflies in a painted garden",
-  "main": "server.js",
+  "name": "ephemera",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
-  },
-  "dependencies": {
-    "express": "^4.18.2"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.js",
+    "playtest": "node test/play.mjs"
   },
   "engines": {
-    "node": "18.x"
+    "node": ">=22.12.0"
   },
-  "keywords": [
-    "game",
-    "art",
-    "interactive",
-    "p5js",
-    "butterflies",
-    "digital-garden"
-  ],
+  "devDependencies": {
+    "@fontsource-variable/alegreya": "5.3.1",
+    "@fontsource-variable/figtree": "5.3.1",
+    "@fontsource/almendra": "5.3.1",
+    "playwright": "1.65.0",
+    "vite": "8.4.2"
+  },
   "author": "viathebrink",
   "license": "MIT"
 }

@@ -1,74 +1,20 @@
 # Ephemera
 
-An interactive digital art piece exploring themes of fragility and beauty through pixel butterflies in an impressionistic garden.
+A garden in nine flights. Guide a butterfly through ivy-covered ruins, from sunlight to moonrise. What one wing leaves behind, the next one carries.
 
-## Running the Game
+[Play in a browser](https://ephemera-production.up.railway.app/)
 
-1. Open `index.html` in a web browser
-2. Or run a local server: `python -m http.server 8000` and visit http://localhost:8000
+## How to fly
 
-## Core Mechanics
+- **Tap or click anywhere** to visit the glowing flower. Drag from anywhere in the direction you want to go, then release. You can also tap a bud directly, or hold on empty space to cycle the light between buds.
+- **Visit every flower once.** Cross your earlier paths to make stars. After sunset, catch fireflies along the way. Each flight has an optional star goal that gilds its page in the book. Undo a turn to try another path.
+- **Open the book** to revisit a flight or save a PNG of its wings. The garden keeps your current path and best flight for each species in this browser when local storage is available. Replaying an individual flight leaves your main journey intact.
+- **Keyboard:** arrows select a bud, Space or Enter flies, U undoes, J opens the book, M toggles sound, Esc pauses. The pause menu also has a reduced-motion option.
 
-- **Gentle Hover**: Keep cursor still near butterflies to see them display and release joy pixels
-- **Movement**: Slow movements lead butterflies, fast movements scare them
-- **Flowers**: Collect 5 pollen pixels (white) then click to plant flowers
-- **Color Pools**: Pixels accumulate and pulse, spawning new butterflies after 3 seconds
-- **Ecosystem**: Butterflies → Pixels → Pools → New Butterflies + Pollen → Flowers
+## Run locally
 
-## Controls
+Node 22.12 or newer. Run `npm ci` and `npm run dev`. For a production build, `npm run build` followed by `npm run preview`. The Docker image serves the static game with Caddy on `$PORT` (default 8080).
 
-### Game Mode
-- Move cursor slowly to interact gently with butterflies
-- Click to plant flowers (requires 5 pollen)
-- Watch as the garden creates its own living ecosystem
-- Hold B to visualize elastic boundary zones
+`npm test` enumerates the routes through each garden. With the preview running, `npx playwright install chromium webkit` then `npm run playtest` plays a day in Chromium. Use `MOBILE=1 ENGINE=webkit npm run playtest` for touch, `SHORT=1` for the first flight only, or set `URL` to test a deployment. `SHOTS` optionally names a screenshot directory.
 
-### Debug Mode (Press D)
-- **Arrow Keys**: Move cursor with isometric movement
-- **Q/E**: Change tool (butterfly, flower, walkable, blocked)
-- **Space**: Place entity or toggle tile state
-- **X**: Export tile data to console
-
-## Debug/Builder Features
-
-The debug mode features a **simplified isometric tile system**:
-
-### Tile States
-- **Walkable** (Green): Mark tiles where entities can move/exist
-- **Blocked** (Red): Mark tiles that should be avoided
-
-### Entity Placement
-- **Butterfly**: Places a butterfly at cursor (can float above any tile)
-- **Flower**: Places a flower at cursor (respects tile states)
-
-This simplified system lets you define which isometric grid positions look good when occupied by entities. Butterflies float above the grid while ground entities respect the walkable/blocked states.
-
-### Configuring Playable Boundaries
-
-The isometric grid uses a fine-grained coordinate system (18x18) aligned with the background image. To adjust the playable area, edit `config.isoBounds` in `sketch.js`:
-
-```javascript
-isoBounds: {
-    maxX: 18,   // Maximum X coordinate (right edge)
-    maxY: 18    // Maximum Y coordinate (bottom edge)
-}
-```
-
-The grid is automatically offset to align with the background image using `config.gridOffset`. Each visible diamond tile contains 4 smaller grid positions for precise entity placement.
-
-## Butterfly Behavior
-
-Butterflies have a sophisticated elastic boundary system:
-- **Inside Grid**: Normal movement and reactions
-- **Near Edge**: Can flee beyond boundaries when scared
-- **Outside Grid**: Face directional resistance - moving away is harder than returning
-- **Far Outside**: Strong elastic pull brings them back naturally
-
-The resistance system creates natural, believable movement where butterflies can temporarily escape but always drift back to the garden.
-
-## Development Status
-
-Core mechanics and debug tools complete. Remaining polish:
-- Visual effects (bloom, dithering, light trails)
-- Pool merging mechanic
-- Rare color combinations
+The original [design sketch](spec.md) describes the earlier garden, not the current controls.
